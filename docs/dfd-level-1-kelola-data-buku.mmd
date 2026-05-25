@@ -1,0 +1,45 @@
+flowchart TB
+    U[User / Anggota]
+    AP[Admin / Petugas]
+
+    subgraph PROSES[" "]
+        direction TB
+        P21((2.1 Tambah Data Buku))
+        P22((2.2 Ubah Data Buku))
+        P23((2.3 Lihat & Filter Data Buku))
+        P21 ~~~ P22
+        P22 ~~~ P23
+    end
+
+    D2[(D2 books)]
+    D3[(D3 genres)]
+    D7[(D7 storage file)]
+
+    style PROSES fill:transparent,stroke:transparent
+
+    AP -->|Data buku baru dan gambar| P21
+    P21 -->|Cek kategori buku| D3
+    D3 -->|Data genre valid| P21
+    P21 -->|Simpan gambar buku| D7
+    D7 -->|Path gambar buku| P21
+    P21 -->|Data buku baru| D2
+    P21 -->|Konfirmasi buku ditambahkan| AP
+
+    AP -->|Data perubahan buku dan gambar baru jika ada| P22
+    P22 -->|Ambil data buku lama| D2
+    D2 -->|Detail buku lama| P22
+    P22 -->|Cek kategori buku| D3
+    D3 -->|Data genre valid| P22
+    P22 -->|Simpan gambar baru jika ada| D7
+    D7 -->|Path gambar baru| P22
+    P22 -->|Data buku diperbarui| D2
+    P22 -->|Konfirmasi buku diperbarui| AP
+
+    U -->|Permintaan katalog, filter genre, detail buku| P23
+    AP -->|Permintaan daftar, filter, detail, laporan buku| P23
+    P23 -->|Ambil data buku| D2
+    D2 -->|Daftar/detail data buku| P23
+    P23 -->|Ambil data genre| D3
+    D3 -->|Daftar genre| P23
+    P23 -->|Katalog dan detail buku| U
+    P23 -->|Daftar/detail/laporan data buku| AP

@@ -1,0 +1,138 @@
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial, sans-serif;
+}
+
+body{
+    background:#f7f7f7;
+}
+
+.top-bar{
+    height:55px;
+    background:white;
+    border-bottom:1px solid #eee;
+    display:flex;
+    align-items:center;
+    gap:15px;
+    padding:0 30px;
+}
+
+.top-bar a{
+    text-decoration:none;
+    color:#355723;
+    font-size:24px;
+}
+
+.top-bar h2{
+    color:#355723;
+}
+
+.container{
+    width:1200px;
+    margin:70px auto;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+}
+
+.left-content{
+    display:flex;
+    align-items:center;
+    gap:20px;
+}
+
+.left-content img{
+    width:260px;
+}
+
+.text-area h1{
+    font-size:58px;
+    line-height:1.1;
+}
+
+.text-area p{
+    width:320px;
+    margin-top:18px;
+    color:#666;
+    line-height:1.6;
+}
+
+.form-box{
+    width:360px;
+    background:white;
+    padding:35px;
+    border-radius:10px;
+    box-shadow:0 4px 15px rgba(0,0,0,.08);
+}
+
+.form-box h3{
+    text-align:center;
+    margin-bottom:25px;
+    font-size:28px;
+}
+
+.form-box form{
+    display:flex;
+    flex-direction:column;
+    gap:14px;
+}
+
+.form-box input{
+    height:45px;
+    border:1px solid #ddd;
+    border-radius:6px;
+    padding:0 14px;
+}
+
+.form-box button{
+    height:46px;
+    border:none;
+    border-radius:30px;
+    background:#8caf8e;
+    color:white;
+    font-size:16px;
+    font-weight:bold;
+    margin-top:10px;
+    cursor:pointer;
+}
+
+.footer{
+    background:#111;
+    color:white;
+    padding:55px 100px;
+}
+
+.footer-content{
+    display:flex;
+    justify-content:space-between;
+}
+.footer {
+    background: #1c1c1c;
+    color: white;
+    padding: 35px 180px 18px;
+}
+
+.footer-content {
+    display: flex;
+    gap: 130px;
+    border-bottom: 1px solid #333;
+    padding-bottom: 28px;
+}
+
+.footer h3 {
+    font-size: 18px;
+    margin-bottom: 12px;
+}
+
+.footer h4 {
+    font-size: 12px;
+    margin-bottom: 12px;
+}
+
+.footer p {
+    color: #aaa;
+    font-size: 10px;
+    margin-bottom: 8px;
+}

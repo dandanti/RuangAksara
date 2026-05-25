@@ -1,0 +1,192 @@
+Table users {
+  id bigint [pk, increment]
+  name varchar
+  email varchar [unique]
+  email_verified_at timestamp [null]
+  password varchar
+  alamat varchar [null]
+  role varchar [default: 'user', note: 'user, admin, petugas']
+  remember_token varchar [null]
+  created_at timestamp
+  updated_at timestamp
+}
+
+Table genres {
+  id bigint [pk, increment]
+  nama varchar [unique]
+  gambar varchar [null]
+  created_at timestamp
+  updated_at timestamp
+}
+
+Table authors {
+  id bigint [pk, increment]
+  nama varchar
+  bio text [null]
+  created_at timestamp
+  updated_at timestamp
+}
+
+Table publishers {
+  id bigint [pk, increment]
+  nama varchar
+  alamat varchar [null]
+  telepon varchar [null]
+  email varchar [null]
+  created_at timestamp
+  updated_at timestamp
+}
+
+Table books {
+  id bigint [pk, increment]
+  genre_id bigint
+  publisher_id bigint [null]
+  judul varchar
+  isbn varchar [null, unique]
+  tahun_terbit int [null]
+  ringkasan text [null]
+  stok_total int [default: 0]
+  gambar varchar [null]
+  created_at timestamp
+  updated_at timestamp
+}
+
+Table book_authors {
+  id bigint [pk, increment]
+  book_id bigint
+  author_id bigint
+  created_at timestamp
+  updated_at timestamp
+
+  indexes {
+    (book_id, author_id) [unique]
+  }
+}
+
+Table book_copies {
+  id bigint [pk, increment]
+  book_id bigint
+  kode_eksemplar varchar [unique]
+  status varchar [default: 'tersedia', note: 'tersedia, dipinjam, rusak, hilang']
+  kondisi varchar [default: 'baik', note: 'baik, rusak_ringan, rusak_berat, hilang']
+  lokasi_rak varchar [null]
+  created_at timestamp
+  updated_at timestamp
+}
+
+Table loans {
+  id bigint [pk, increment]
+  user_id bigint
+  book_copy_id bigint
+  tanggal_pinjam date
+  tanggal_jatuh_tempo date
+  tanggal_dikembalikan date [null]
+  status varchar [default: 'pending', note: 'pending, disetujui, ditolak, dipinjam, dibatalkan, menunggu_pengembalian, dikembalikan']
+  return_status varchar [null, note: 'menunggu_pengembalian, disetujui, ditolak']
+  catatan_pengembalian text [null]
+  buku_rusak boolean [default: false]
+  is_receipt_seen boolean [default: false]
+  created_at timestamp
+  updated_at timestamp
+}
+
+Table reviews {
+  id bigint [pk, increment]
+  user_id bigint
+  book_id bigint
+  loan_id bigint [unique]
+  rating int [note: '1 sampai 5']
+  kondisi_buku varchar
+  ulasan text
+  created_at timestamp
+  updated_at timestamp
+}
+
+Table wishlists {
+  id bigint [pk, increment]
+  user_id bigint
+  book_id bigint
+  created_at timestamp
+  updated_at timestamp
+
+  indexes {
+    (user_id, book_id) [unique]
+  }
+}
+
+Table fines {
+  id bigint [pk, increment]
+  user_id bigint
+  loan_id bigint
+  jenis varchar [note: 'terlambat, rusak, hilang']
+  jumlah decimal(12,2) [default: 0]
+  status varchar [default: 'belum_dibayar', note: 'belum_dibayar, dibayar, dibatalkan']
+  catatan text [null]
+  paid_at timestamp [null]
+  created_at timestamp
+  updated_at timestamp
+}
+
+Table stock_movements {
+  id bigint [pk, increment]
+  book_id bigint
+  book_copy_id bigint [null]
+  loan_id bigint [null]
+  created_by bigint [null]
+  tipe varchar [note: 'masuk, dipinjam, dikembalikan, rusak, hilang, koreksi']
+  jumlah int
+  catatan text [null]
+  created_at timestamp
+}
+
+Table loan_status_histories {
+  id bigint [pk, increment]
+  loan_id bigint
+  changed_by bigint [null]
+  status_lama varchar [null]
+  status_baru varchar
+  catatan text [null]
+  created_at timestamp
+}
+
+Table notifications {
+  id bigint [pk, increment]
+  user_id bigint
+  title varchar
+  message text
+  type varchar [null]
+  read_at timestamp [null]
+  created_at timestamp
+  updated_at timestamp
+}
+
+Ref: books.genre_id > genres.id
+Ref: books.publisher_id > publishers.id
+
+Ref: book_authors.book_id > books.id [delete: cascade]
+Ref: book_authors.author_id > authors.id [delete: cascade]
+
+Ref: book_copies.book_id > books.id [delete: cascade]
+
+Ref: loans.user_id > users.id [delete: cascade]
+Ref: loans.book_copy_id > book_copies.id
+
+Ref: reviews.user_id > users.id [delete: cascade]
+Ref: reviews.book_id > books.id [delete: cascade]
+Ref: reviews.loan_id > loans.id [delete: cascade]
+
+Ref: wishlists.user_id > users.id [delete: cascade]
+Ref: wishlists.book_id > books.id [delete: cascade]
+
+Ref: fines.user_id > users.id [delete: cascade]
+Ref: fines.loan_id > loans.id [delete: cascade]
+
+Ref: stock_movements.book_id > books.id
+Ref: stock_movements.book_copy_id > book_copies.id
+Ref: stock_movements.loan_id > loans.id
+Ref: stock_movements.created_by > users.id
+
+Ref: loan_status_histories.loan_id > loans.id [delete: cascade]
+Ref: loan_status_histories.changed_by > users.id
+
+Ref: notifications.user_id > users.id [delete: cascade]

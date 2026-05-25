@@ -1,0 +1,49 @@
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+}
+
+.logout-wrapper {
+    min-height: 70vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 35px;
+}
+
+.logout-img img {
+    width: 310px;
+}
+
+.logout-content {
+    width: 330px;
+}
+
+.logout-content h1 {
+    font-size: 38px;
+    line-height: 1.1;
+    margin: 0 0 12px;
+}
+
+.logout-content p {
+    font-size: 13px;
+    color: #777;
+    line-height: 1.5;
+}
+
+.logout-action {
+    background: #fff;
+    padding: 22px;
+    width: 310px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+}
+
+.logout-btn-main {
+    width: 100%;
+    border: none;
+    background: #8bad8c;
+    color: white;
+    padding: 11px;
+    border-radius: 20px;
+    cursor: pointer;
+}

@@ -1,0 +1,178 @@
+erDiagram
+    USERS ||--o{ LOANS : melakukan
+    USERS ||--o{ REVIEWS : menulis
+    USERS ||--o{ WISHLISTS : menyimpan
+    USERS ||--o{ FINES : memiliki
+    USERS ||--o{ STOCK_MOVEMENTS : mencatat
+    USERS ||--o{ LOAN_STATUS_HISTORIES : mengubah
+    USERS ||--o{ NOTIFICATIONS : menerima
+
+    GENRES ||--o{ BOOKS : mengelompokkan
+    PUBLISHERS ||--o{ BOOKS : menerbitkan
+    BOOKS ||--o{ BOOK_AUTHORS : memiliki
+    AUTHORS ||--o{ BOOK_AUTHORS : menulis
+    BOOKS ||--o{ BOOK_COPIES : mempunyai
+    BOOKS ||--o{ REVIEWS : diulas
+    BOOKS ||--o{ WISHLISTS : disukai
+    BOOKS ||--o{ STOCK_MOVEMENTS : memiliki
+
+    BOOK_COPIES ||--o{ LOANS : dipinjam
+    BOOK_COPIES ||--o{ STOCK_MOVEMENTS : berubah
+    LOANS ||--o{ REVIEWS : menghasilkan
+    LOANS ||--o{ FINES : dikenakan
+    LOANS ||--o{ STOCK_MOVEMENTS : memicu
+    LOANS ||--o{ LOAN_STATUS_HISTORIES : memiliki
+
+    USERS {
+        bigint id PK
+        varchar name
+        string email
+        timestamp email_verified_at
+        string password
+        string alamat
+        string role
+        string remember_token
+        timestamp created_at
+        timestamp updated_at
+    }
+
+    GENRES {
+        bigint id PK
+        string nama
+        string gambar
+        timestamp created_at
+        timestamp updated_at
+    }
+
+    AUTHORS {
+        bigint id PK
+        string nama
+        text bio
+        timestamp created_at
+        timestamp updated_at
+    }
+
+    PUBLISHERS {
+        bigint id PK
+        string nama
+        string alamat
+        string telepon
+        string email
+        timestamp created_at
+        timestamp updated_at
+    }
+
+    BOOKS {
+        bigint id PK
+        bigint genre_id FK
+        bigint publisher_id FK
+        string judul
+        string isbn
+        int tahun_terbit
+        text ringkasan
+        int stok_total
+        string gambar
+        timestamp created_at
+        timestamp updated_at
+    }
+
+    BOOK_AUTHORS {
+        bigint id PK
+        bigint book_id FK
+        bigint author_id FK
+        timestamp created_at
+        timestamp updated_at
+    }
+
+    BOOK_COPIES {
+        bigint id PK
+        bigint book_id FK
+        string kode_eksemplar
+        string status
+        string kondisi
+        string lokasi_rak
+        timestamp created_at
+        timestamp updated_at
+    }
+
+    LOANS {
+        bigint id PK
+        bigint user_id FK
+        bigint book_copy_id FK
+        date tanggal_pinjam
+        date tanggal_jatuh_tempo
+        date tanggal_dikembalikan
+        string status
+        string return_status
+        text catatan_pengembalian
+        boolean buku_rusak
+        boolean is_receipt_seen
+        timestamp created_at
+        timestamp updated_at
+    }
+
+    REVIEWS {
+        bigint id PK
+        bigint user_id FK
+        bigint book_id FK
+        bigint loan_id FK
+        int rating
+        string kondisi_buku
+        text ulasan
+        timestamp created_at
+        timestamp updated_at
+    }
+
+    WISHLISTS {
+        bigint id PK
+        bigint user_id FK
+        bigint book_id FK
+        timestamp created_at
+        timestamp updated_at
+    }
+
+    FINES {
+        bigint id PK
+        bigint user_id FK
+        bigint loan_id FK
+        string jenis
+        float jumlah
+        string status
+        text catatan
+        timestamp paid_at
+        timestamp created_at
+        timestamp updated_at
+    }
+
+    STOCK_MOVEMENTS {
+        bigint id PK
+        bigint book_id FK
+        bigint book_copy_id FK
+        bigint loan_id FK
+        bigint created_by FK
+        string tipe
+        int jumlah
+        text catatan
+        timestamp created_at
+    }
+
+    LOAN_STATUS_HISTORIES {
+        bigint id PK
+        bigint loan_id FK
+        bigint changed_by FK
+        string status_lama
+        string status_baru
+        text catatan
+        timestamp created_at
+    }
+
+    NOTIFICATIONS {
+        bigint id PK
+        bigint user_id FK
+        string title
+        text message
+        string type
+        timestamp read_at
+        timestamp created_at
+        timestamp updated_at
+    }

@@ -1,0 +1,165 @@
+.review-page{
+    display: flex;
+    gap: 30px;
+    max-width: 1100px;
+    margin: 60px auto;
+}
+
+.review-info{
+    width: 250px;
+    background: white;
+    border-radius: 12px;
+    padding: 25px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+}
+
+.info-item{
+    text-align: center;
+    padding: 22px 0;
+    border-bottom: 1px solid #eee;
+    font-size: 28px;
+}
+
+.info-item p{
+    font-size: 14px;
+    margin-top: 10px;
+}
+
+.review-form{
+    flex: 1;
+    background: white;
+    padding: 40px;
+    border-radius: 12px;
+}
+
+.review-head{
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.review-head h2{
+    font-size: 26px;
+}
+
+.review-head p{
+    color: #777;
+    margin-top: 8px;
+}
+
+.input-row{
+    display: flex;
+    gap: 15px;
+    margin-top: 25px;
+}
+
+.input-row input,
+.review-form select,
+.review-form textarea{
+    width: 100%;
+    border: 1px solid #ddd;
+    border-radius: 7px;
+    padding: 14px;
+    outline: none;
+}
+
+.review-form select{
+    margin-top: 15px;
+}
+
+.review-form textarea{
+    height: 140px;
+    margin-top: 15px;
+    resize: none;
+}
+
+.review-form button{
+    margin-top: 20px;
+    background: #00b512;
+    color: white;
+    border: none;
+    padding: 13px 28px;
+    border-radius: 25px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.rating-box{
+    direction: rtl;
+    display: flex;
+    gap: 6px;
+}
+
+.rating-box input{
+    display: none;
+}
+
+.rating-box label{
+    font-size: 34px;
+    color: #777;
+    cursor: pointer;
+}
+
+.rating-box input:checked ~ label,
+.rating-box label:hover,
+.rating-box label:hover ~ label{
+    color: #ffb703;
+}
+
+.review-form button:hover{
+    background: #009e10;
+    transform: translateY(-2px);
+    transition: 0.3s;
+}
+
+.rating-box label{
+    transition: 0.2s;
+}
+
+.review-form textarea::placeholder,
+.review-form input::placeholder{
+    color: #aaa;
+}
+
+@media(max-width: 900px){
+
+    .review-page{
+        flex-direction: column;
+        padding: 20px;
+    }
+
+    .review-info{
+        width: 100%;
+    }
+
+    .review-head{
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 15px;
+    }
+
+    .input-row{
+        flex-direction: column;
+    }
+}
+.book-card{
+    position: relative;
+}
+
+.wishlist-form{
+    position: absolute;
+    left: 15px;
+    bottom: 95px;
+    z-index: 20;
+}
+
+.wishlist-btn{
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    border: none;
+    background: white;
+    cursor: pointer;
+    font-size: 18px;
+    box-shadow: 0 2px 10px rgba(0,0,0,.15);
+}

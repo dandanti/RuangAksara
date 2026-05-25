@@ -1,0 +1,174 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+body {
+    background: white;
+    color: #111;
+}
+
+.top-nav {
+    height: 40px;
+    border-bottom: 1px solid #eee;
+    display: flex;
+    align-items: center;
+    padding-left: 120px;
+    gap: 8px;
+    font-size: 14px;
+    font-weight: 600;
+    color: #12351d;
+}
+
+.back {
+    text-decoration: none;
+    color: #345b38;
+    font-size: 28px;
+    line-height: 1;
+}
+
+.main-section {
+    min-height: 390px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 75px;
+    padding: 55px 0 70px;
+}
+
+.mascot-area {
+    display: flex;
+    align-items: center;
+    position: relative;
+}
+
+.mascot-area img {
+    width: 280px;
+}
+
+.hero-text {
+    margin-left: -45px;
+    margin-top: 40px;
+}
+
+.hero-text h1 {
+    font-size: 34px;
+    line-height: 1.1;
+    font-weight: 800;
+}
+
+.hero-text p {
+    width: 230px;
+    margin-top: 18px;
+    font-size: 12px;
+    line-height: 1.5;
+    color: #555;
+}
+
+.form-card {
+    width: 315px;
+    min-height: 235px;
+    background: white;
+    padding: 22px 18px;
+    box-shadow: 0 8px 35px rgba(0,0,0,.08);
+    border-radius: 3px;
+}
+
+.form-card h2 {
+    text-align: center;
+    font-size: 19px;
+    margin-bottom: 16px;
+}
+
+.form-card input {
+    width: 100%;
+    height: 32px;
+    border: 1px solid #eee;
+    padding: 0 10px;
+    font-size: 12px;
+    margin-bottom: 8px;
+    outline: none;
+}
+
+.form-card button {
+    width: 100%;
+    height: 31px;
+    border: none;
+    background: #8caf8b;
+    color: white;
+    border-radius: 18px;
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+    margin-top: 5px;
+}
+
+footer {
+    background: #181818;
+    color: white;
+    min-height: 150px;
+    padding: 28px 0 15px;
+}
+
+.footer-inner {
+    width: 1000px;
+    margin: auto;
+    display: flex;
+    gap: 160px;
+    border-bottom: 1px solid #2b2b2b;
+    padding-bottom: 25px;
+}
+
+.footer-inner h3 {
+    font-size: 22px;
+    margin-bottom: 12px;
+}
+
+.footer-inner h4 {
+    font-size: 12px;
+    margin-bottom: 10px;
+}
+
+.footer-inner p {
+    color: #aaa;
+    font-size: 11px;
+    line-height: 1.9;
+    max-width: 260px;
+}
+
+.copyright {
+    text-align: center;
+    color: #777;
+    font-size: 10px;
+    margin-top: 14px;
+}
+.footer {
+    background: #1c1c1c;
+    color: white;
+    padding: 35px 180px 18px;
+}
+
+.footer-content {
+    display: flex;
+    gap: 130px;
+    border-bottom: 1px solid #333;
+    padding-bottom: 28px;
+}
+
+.footer h3 {
+    font-size: 18px;
+    margin-bottom: 12px;
+}
+
+.footer h4 {
+    font-size: 12px;
+    margin-bottom: 12px;
+}
+
+.footer p {
+    color: #aaa;
+    font-size: 10px;
+    margin-bottom: 8px;
+}
